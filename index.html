@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopi Kita | Nikmati Kopi Terbaik</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #c6a664;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--darker);
+            color: var(--light);
+            scroll-behavior: smooth;
+        }
+
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .glass-nav {
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(198, 166, 100, 0.2);
+        }
+
+        .coffee-card {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            transition: all 0.3s ease;
+        }
+
+        .coffee-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--darker);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #e0bc75;
+            box-shadow: 0 0 15px rgba(198, 166, 100, 0.4);
+        }
+
+        .menu-tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* Hero Image Placeholder Overlay */
+        .hero-overlay {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i data-lucide="coffee" class="text-[#c6a664]"></i>
+                <span class="text-xl font-bold tracking-tighter text-[#c6a664]">KOPI KITA</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:text-[#c6a664] transition">Home</a>
+                <a href="#menu" class="hover:text-[#c6a664] transition">Menu</a>
+                <a href="#tentang" class="hover:text-[#c6a664] transition">Tentang</a>
+                <a href="#kontak" class="hover:text-[#c6a664] transition">Kontak</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="toggleCart()" class="relative p-2 hover:bg-white/10 rounded-full transition">
+                    <i data-lucide="shopping-cart"></i>
+                    <span id="cart-count" class="absolute top-0 right-0 bg-[#c6a664] text-[10px] text-black font-bold px-1.5 rounded-full">0</span>
+                </button>
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="h-screen flex items-center justify-center hero-overlay text-center px-6">
+        <div class="max-w-3xl">
+            <h1 class="text-5xl md:text-7xl font-playfair mb-6 leading-tight">Awali Harimu Dengan <span class="text-[#c6a664]">Rasa Terbaik</span></h1>
+            <p class="text-lg text-gray-300 mb-8">Biji kopi pilihan yang diproses dengan cinta untuk menghasilkan cita rasa yang tak terlupakan di setiap tegukannya.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#menu" class="btn-primary px-8 py-3 rounded-full font-semibold">Lihat Menu</a>
+                <a href="#kontak" class="border border-white/30 hover:bg-white/10 px-8 py-3 rounded-full font-semibold transition">Hubungi Kami</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 bg-black px-6">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-playfair text-[#c6a664] mb-2">Menu Spesial</h2>
+                <div class="w-20 h-1 bg-[#c6a664] mx-auto mb-4"></div>
+                <p class="text-gray-400">Pilih dari berbagai koleksi minuman dan makanan kami</p>
+            </div>
+
+            <!-- Menu Tabs -->
+            <div class="flex justify-center space-x-6 mb-12 border-b border-white/10 overflow-x-auto pb-2">
+                <button onclick="filterMenu('all')" class="menu-tab active px-4 py-2 font-medium" id="tab-all">Semua</button>
+                <button onclick="filterMenu('coffee')" class="menu-tab px-4 py-2 font-medium" id="tab-coffee">Kopi</button>
+                <button onclick="filterMenu('non-coffee')" class="menu-tab px-4 py-2 font-medium" id="tab-non-coffee">Non-Kopi</button>
+                <button onclick="filterMenu('food')" class="menu-tab px-4 py-2 font-medium" id="tab-food">Makanan</button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Data akan dirender oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full md:w-96 bg-[#1a1a1a] shadow-2xl z-[60] transform translate-x-full transition-transform duration-300 border-l border-white/10">
+        <div class="p-6 h-full flex flex-col">
+            <div class="flex justify-between items-center mb-8 border-b border-white/10 pb-4">
+                <h3 class="text-xl font-bold flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="text-[#c6a664]"></i> Pesanan Anda
+                </h3>
+                <button onclick="toggleCart()" class="p-2 hover:bg-white/5 rounded-full transition">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div id="cart-items" class="flex-1 overflow-y-auto space-y-4 pr-2">
+                <!-- Cart items rendered here -->
+                <p class="text-center text-gray-500 py-10">Keranjang masih kosong.</p>
+            </div>
+
+            <div class="border-t border-white/10 pt-6 mt-4">
+                <div class="flex justify-between text-lg font-bold mb-6">
+                    <span>Total</span>
+                    <span id="cart-total" class="text-[#c6a664]">Rp 0</span>
+                </div>
+                <button onclick="checkout()" class="w-full btn-primary py-4 rounded-xl font-bold text-lg">Checkout Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="kontak" class="bg-[#0f0f0f] pt-20 pb-10 border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+                <div>
+                    <h4 class="text-2xl font-bold text-[#c6a664] mb-6">KOPI KITA</h4>
+                    <p class="text-gray-400 mb-6">Menyajikan kenyamanan dalam setiap gelas kopi. Datang dan rasakan bedanya.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="p-2 bg-white/5 rounded-full hover:text-[#c6a664] transition"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="p-2 bg-white/5 rounded-full hover:text-[#c6a664] transition"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="p-2 bg-white/5 rounded-full hover:text-[#c6a664] transition"><i data-lucide="twitter"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Jam Operasional</h4>
+                    <ul class="text-gray-400 space-y-3">
+                        <li class="flex justify-between border-b border-white/5 pb-2"><span>Senin - Jumat</span> <span>08.00 - 22.00</span></li>
+                        <li class="flex justify-between border-b border-white/5 pb-2"><span>Sabtu</span> <span>09.00 - 23.00</span></li>
+                        <li class="flex justify-between border-b border-white/5 pb-2"><span>Minggu</span> <span>09.00 - 21.00</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Kontak & Lokasi</h4>
+                    <ul class="text-gray-400 space-y-4">
+                        <li class="flex gap-3"><i data-lucide="map-pin" class="text-[#c6a664]"></i> Jl. Kopi Nikmat No. 123, Jakarta</li>
+                        <li class="flex gap-3"><i data-lucide="phone" class="text-[#c6a664]"></i> +62 812 3456 7890</li>
+                        <li class="flex gap-3"><i data-lucide="mail" class="text-[#c6a664]"></i> hello@kopikita.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center text-gray-600 text-sm border-t border-white/5 pt-10">
+                &copy; 2024 Kopi Kita. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Data Menu
+        const menuData = [
+            { id: 1, name: "Espresso Single", category: "coffee", price: 18000, stock: 15, desc: "Ekstrak kopi murni yang kuat dan pekat.", img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&q=80&w=400" },
+            { id: 2, name: "Kopi Susu Gula Aren", category: "coffee", price: 25000, stock: 20, desc: "Signature coffee dengan gula aren asli.", img: "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&q=80&w=400" },
+            { id: 3, name: "Cappuccino", category: "coffee", price: 28000, stock: 10, desc: "Keseimbangan sempurna espresso, susu, dan busa.", img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&q=80&w=400" },
+            { id: 4, name: "Iced Matcha Latte", category: "non-coffee", price: 30000, stock: 8, desc: "Bubuk matcha premium dengan susu segar.", img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&q=80&w=400" },
+            { id: 5, name: "Chocolate Hazelnut", category: "non-coffee", price: 27000, stock: 0, desc: "Cokelat pekat dengan aroma kacang hazelnut.", img: "https://images.unsplash.com/photo-1544787210-2213d84ad96b?auto=format&fit=crop&q=80&w=400" },
+            { id: 6, name: "Peach Tea", category: "non-coffee", price: 22000, stock: 25, desc: "Teh segar dengan rasa buah peach asli.", img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&q=80&w=400" },
+            { id: 7, name: "Croissant Butter", category: "food", price: 24000, stock: 12, desc: "Pastry renyah dengan rasa mentega premium.", img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=80&w=400" },
+            { id: 8, name: "Fries & Sausage", category: "food", price: 32000, stock: 10, desc: "Kentang goreng gurih dan sosis panggang.", img: "https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&q=80&w=400" },
+            { id: 9, name: "Club Sandwich", category: "food", price: 35000, stock: 5, desc: "Roti isi lapis dengan daging dan sayuran segar.", img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400" }
+        ];
+
+        let cart = [];
+
+        // Render Menu
+        function renderMenu(items) {
+            const grid = document.getElementById('menu-grid');
+            grid.innerHTML = items.map(item => `
+                <div class="coffee-card rounded-2xl overflow-hidden group">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        ${item.stock === 0 ? '<div class="absolute inset-0 bg-black/70 flex items-center justify-center font-bold text-red-500 tracking-widest">HABIS</div>' : ''}
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold">${item.name}</h3>
+                            <span class="text-[#c6a664] font-bold">Rp ${item.price.toLocaleString('id-ID')}</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4 h-10 overflow-hidden">${item.desc}</p>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-xs text-gray-400">Stok: ${item.stock}</span>
+                            <button 
+                                onclick="addToCart(${item.id})" 
+                                ${item.stock === 0 ? 'disabled' : ''}
+                                class="p-2 bg-white/5 hover:bg-[#c6a664] hover:text-black rounded-lg transition-colors duration-300 disabled:opacity-20 disabled:hover:bg-transparent"
+                            >
+                                <i data-lucide="plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Filter Menu
+        function filterMenu(category) {
+            // Update tabs
+            document.querySelectorAll('.menu-tab').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(`tab-${category}`).classList.add('active');
+
+            // Filter data
+            if (category === 'all') {
+                renderMenu(menuData);
+            } else {
+                const filtered = menuData.filter(item => item.category === category);
+                renderMenu(filtered);
+            }
+        }
+
+        // Cart Functions
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            sidebar.classList.toggle('translate-x-full');
+        }
+
+        function addToCart(id) {
+            const item = menuData.find(i => i.id === id);
+            const inCart = cart.find(i => i.id === id);
+
+            if (inCart) {
+                if (inCart.qty < item.stock) {
+                    inCart.qty++;
+                } else {
+                    showMessage("Maaf, stok sudah maksimal.");
+                    return;
+                }
+            } else {
+                cart.push({ ...item, qty: 1 });
+            }
+            updateCart();
+            showMessage(`${item.name} ditambahkan!`);
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-center text-gray-500 py-10">Keranjang masih kosong.</p>';
+                cartCount.innerText = "0";
+                cartTotal.innerText = "Rp 0";
+                return;
+            }
+
+            let total = 0;
+            let totalQty = 0;
+
+            cartItems.innerHTML = cart.map(item => {
+                total += item.price * item.qty;
+                totalQty += item.qty;
+                return `
+                    <div class="flex items-center gap-4 bg-white/5 p-3 rounded-xl">
+                        <img src="${item.img}" class="w-16 h-16 rounded-lg object-cover">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-sm">${item.name}</h4>
+                            <p class="text-xs text-[#c6a664]">Rp ${item.price.toLocaleString('id-ID')}</p>
+                            <div class="flex items-center gap-3 mt-2">
+                                <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded bg-white/10 flex items-center justify-center hover:bg-white/20">-</button>
+                                <span class="text-sm">${item.qty}</span>
+                                <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded bg-white/10 flex items-center justify-center hover:bg-white/20">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-red-400 opacity-50 hover:opacity-100">
+                            <i data-lucide="trash-2" size="18"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            cartCount.innerText = totalQty;
+            cartTotal.innerText = `Rp ${total.toLocaleString('id-ID')}`;
+            lucide.createIcons();
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            const original = menuData.find(i => i.id === id);
+            
+            if (item) {
+                if (delta > 0 && item.qty < original.stock) {
+                    item.qty += delta;
+                } else if (delta < 0 && item.qty > 1) {
+                    item.qty += delta;
+                } else if (delta < 0 && item.qty === 1) {
+                    removeFromCart(id);
+                }
+                updateCart();
+            }
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(i => i.id !== id);
+            updateCart();
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            const modal = document.createElement('div');
+            modal.className = "fixed inset-0 z-[100] flex items-center justify-center px-4";
+            modal.innerHTML = `
+                <div class="absolute inset-0 bg-black/90"></div>
+                <div class="bg-[#1a1a1a] p-8 rounded-3xl border border-[#c6a664] relative z-10 max-w-sm w-full text-center">
+                    <i data-lucide="check-circle" class="mx-auto text-green-500 w-16 h-16 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Terima Kasih!</h3>
+                    <p class="text-gray-400 mb-6">Pesanan Anda telah kami terima dan sedang disiapkan.</p>
+                    <button onclick="this.closest('.fixed').remove(); clearCart();" class="w-full btn-primary py-3 rounded-xl font-bold">Tutup</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            lucide.createIcons();
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCart();
+            toggleCart();
+        }
+
+        // Custom Message Notification
+        function showMessage(msg) {
+            const existing = document.querySelector('.toast-msg');
+            if (existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.className = "toast-msg fixed bottom-10 left-1/2 -translate-x-1/2 z-[100] bg-white text-black px-6 py-3 rounded-full font-bold shadow-xl animate-bounce";
+            toast.innerText = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2500);
+        }
+
+        // Initialize
+        window.onload = () => {
+            lucide.createIcons();
+            renderMenu(menuData);
+
+            // Mobile menu toggle (simple)
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                const nav = document.querySelector('.hidden.md\\:flex');
+                nav.classList.toggle('hidden');
+                nav.classList.toggle('flex');
+                nav.classList.toggle('flex-col');
+                nav.classList.toggle('absolute');
+                nav.classList.toggle('top-20');
+                nav.classList.toggle('left-0');
+                nav.classList.toggle('w-full');
+                nav.classList.toggle('bg-[#1a1a1a]');
+                nav.classList.toggle('p-6');
+                nav.classList.toggle('space-y-4');
+            });
+        };
+    </script>
+</body>
+</html>
